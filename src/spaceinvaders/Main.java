@@ -1,13 +1,24 @@
 package spaceinvaders;
 
-import javax.swing.JFrame;
 import javax.swing.*;
+
+import spaceinvaders.menu_bar.GameMenuBar;
 
 
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Space Invaders with Images");
+
+
+            //  Created MusicPlayer instance
+            MusicPlayer musicPlayer = new MusicPlayer();
+
+
+            //  Integrated GameMenuBar
+            GameMenuBar menuBar = new GameMenuBar(game.imageSelection, game, musicPlayer);
+            frame.setJMenuBar(menuBar);
+
             SpaceInvadersUI game = new SpaceInvadersUI(frame);
             frame.add(game);
             frame.setSize(600, 700);
