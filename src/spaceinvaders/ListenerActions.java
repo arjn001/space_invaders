@@ -9,8 +9,8 @@ public class ListenerActions {
 
 
 
-    private Timer shootingTimer;  // ✅ Timer for continuous shooting
-    private boolean isShooting = false;  // ✅ Track if spacebar is held
+    private Timer shootingTimer;  //  Timer for continuous shooting
+    private boolean isShooting = false;  //  Track if spacebar is held
 
 
 
@@ -78,18 +78,11 @@ public class ListenerActions {
             game.moveRight = true;
         }
         if (key == KeyEvent.VK_SPACE) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-    game.new Bullet(
-        shooter_X_Coordinate + shooter_width / 2, 
-        game.getHeight() - shooter_height, 
-        game.getCurrentBulletType().getWidth(),  
-        game.getCurrentBulletType().getHeight()  
-    )
-);
-
+            if (!isShooting) {  // Prevents multiple timers from starting
+                isShooting = true;
+                shootBullet(game); //  Fires immediately
+                startShooting(game); // Starts continuous shooting
+            }
         }
     }
 
