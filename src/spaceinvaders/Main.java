@@ -15,11 +15,12 @@ public class Main {
             MusicPlayer musicPlayer = new MusicPlayer();
 
 
+            // declaring game
+            SpaceInvadersUI game = new SpaceInvadersUI(frame);
+
             //  Integrated GameMenuBar
             GameMenuBar menuBar = new GameMenuBar(game.imageSelection, game, musicPlayer);
             frame.setJMenuBar(menuBar);
-
-            SpaceInvadersUI game = new SpaceInvadersUI(frame);
             frame.add(game);
             frame.setSize(600, 700);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

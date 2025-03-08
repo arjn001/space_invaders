@@ -74,7 +74,14 @@ public class ListenerActions {
             int shooter_width = game.getShooterWidth();
             int shooter_height = game.getShooterHeight();
             game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+    game.new Bullet(
+        shooter_X_Coordinate + shooter_width / 2, 
+        game.getHeight() - shooter_height, 
+        game.getCurrentBulletType().getWidth(),  
+        game.getCurrentBulletType().getHeight()  
+    )
+);
+
         }
     }
 
