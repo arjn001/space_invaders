@@ -2,6 +2,8 @@ package spaceinvaders.menu_bar;
 
 import javax.swing.*;
 
+
+import java.awt.Desktop;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
