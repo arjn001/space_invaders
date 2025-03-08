@@ -94,13 +94,17 @@ public class ListenerActions {
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = false;
         }
+
+        if (key == KeyEvent.VK_SPACE) {
+            stopShooting();
+        }
     }
 
 
 //  Fires bullets continuously at a set interval when spacebar is held
 private void startShooting(SpaceInvadersUI game) {
     if (shootingTimer == null) {
-        shootingTimer = new Timer(200, e -> shootBullet(game)); // 🔥 Shoots every 200ms
+        shootingTimer = new Timer(200, e -> shootBullet(game)); //  Shoots every 200ms
     }
     shootingTimer.start();
 }
@@ -121,12 +125,11 @@ private void shootBullet(SpaceInvadersUI game) {
     int shooter_width = game.getShooterWidth();
     int shooter_height = game.getShooterHeight();
 
-    game.bullets.add(game.new Bullet(
-        shooter_X_Coordinate + shooter_width / 2, 
-        game.getHeight() - shooter_height, 
-        game.getCurrentBulletType().getWidth(),  
-        game.getCurrentBulletType().getHeight()
-    ));
+    int bulletWidth = game.getCurrentBulletType().getWidth();
+    int bulletHeight = game.getCurrentBulletType().getHeight();
+
+    game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height, bulletWidth, bulletHeight));
+    
 }
 
 
