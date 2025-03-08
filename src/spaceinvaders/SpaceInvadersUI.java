@@ -6,7 +6,15 @@ import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
 
+import spaceinvaders.menu_bar.BulletMenu;
+import spaceinvaders.menu_bar.BulletMenu.BulletType; //  Use BulletType inside BulletMenu
+import spaceinvaders.menu_bar.GameMenuBar;
+
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
+
+    private Image currentBulletImage; //  Stores selected bullet image
+
+    private final MusicPlayer musicPlayer;
 
     private final Timer timer;
     public ArrayList<InvaderBox> invaderboxes;
@@ -19,6 +27,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
+
+        //  Added BulletType variable to track the current bullet type
+    private BulletType currentBulletType;
+
 
     // Constructor
     public SpaceInvadersUI(JFrame frame) {
@@ -33,8 +45,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
 
+        //  Set default bullet type (prevents null errors)
+        currentBulletType = new BulletType("Default", "/spaceinvaders/resources/bullets/default.png", 10, 10);
+
         // Set images
         imageSelection.setGameImages();
+
+        //
+        musicPlayer = new MusicPlayer();
+
+        //  Integrated GameMenuBar with all menus
+        GameMenuBar menuBar = new GameMenuBar(imageSelection, this, musicPlayer);
+        frame.setJMenuBar(menuBar);
 
         setFocusable(true);
         addKeyListener(this);
@@ -44,7 +66,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     //adding refreshgame
 
     public void refreshGame() {
-        repaint(); // ✅ Forces the game screen to update with new images
+        repaint(); //  Forces the game screen to update with new images
     }
 
     @Override
@@ -85,7 +107,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
         // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets, null, this);
+        paintingActions.drawBullets(g, bullets, currentBulletImage, this);
     }
 
     public int getShooterWidth() {
@@ -102,6 +124,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
     public void setShooter_X_Coordinate(int shooter_X) {
         shooter_X_Coordinate = shooter_X;
+    }
+
+
+    //  ADDED: Set the bullet type from BulletMenu.java
+    public void setBulletType(BulletMenu.BulletType bulletType) {
+        this.currentBulletImage = imageSelection.loadImage(bulletType.getImagePath()); //  Use imageSelection to load images
+        repaint(); //  Refresh the game after bullet change
+    }
+
+
+    public BulletType getCurrentBulletType() {
+        return currentBulletType;
     }
 
     // These are the characters or objects used in the game. Create a shooter class
@@ -121,12 +155,19 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Inner class representing bullets (bullets)
     // Look for Java bullet class
     public class Bullet {
-        int x, y;
+        int x, y, width, height;
 
         public Bullet(int x, int y, int width, int height) {
             this.x = x;
             this.y = y;
             this.width = width;
             this.height = height;
-    }
+        }
+}
+
+public MusicPlayer getMusicPlayer() {
+    return musicPlayer;
+}
+
+
 }
