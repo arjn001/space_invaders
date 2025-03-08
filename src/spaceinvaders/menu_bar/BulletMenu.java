@@ -26,6 +26,8 @@ public class BulletMenu extends JMenu{
         for (BulletType type : predefinedBullets) {
             add(createBulletMenuItem(type.getName(), type));
         }
+
+        add(createCustomBulletMenuItem());
     }
 
     private JMenuItem createBulletMenuItem(String name, BulletType bulletType) {
