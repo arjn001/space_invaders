@@ -3,8 +3,16 @@ package spaceinvaders;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Iterator;
+import javax.swing.Timer;
 
 public class ListenerActions {
+
+
+
+    private Timer shootingTimer;  // ✅ Timer for continuous shooting
+    private boolean isShooting = false;  // ✅ Track if spacebar is held
+
+
 
     public void updatePositions(SpaceInvadersUI game) {
         int shooter_X_Coordinate = game.getShooter_X_Coordinate();
