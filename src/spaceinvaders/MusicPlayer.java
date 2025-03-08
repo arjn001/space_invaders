@@ -20,6 +20,8 @@ public class MusicPlayer {
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(musicStream);
             clip = AudioSystem.getClip();
             clip.open(audioStream);
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+
             clip.start();
 
             JOptionPane.showMessageDialog(null, "Now Playing", "Music Changed", JOptionPane.INFORMATION_MESSAGE);
