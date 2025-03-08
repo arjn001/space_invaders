@@ -17,7 +17,7 @@ public class BulletMenu extends JMenu{
         super("Bullet Type");
         this.game = game;
 
-        // ✅ Added predefined bullet options
+        //  Added predefined bullet options
         predefinedBullets = new ArrayList<>();
         predefinedBullets.add(new BulletType("Bullet1", "/spaceinvaders/resources/images/BulletImage1.png", 10, 10));
         predefinedBullets.add(new BulletType("Bullet2", "/spaceinvaders/resources/images/BulletImage2.png", 12, 12));
@@ -37,6 +37,31 @@ public class BulletMenu extends JMenu{
             JOptionPane.showMessageDialog(null, "Selected: " + name, "Bullet Type Changed", JOptionPane.INFORMATION_MESSAGE);
         });
         return menuItem;
+    }
+
+
+    private JMenuItem createCustomBulletMenuItem() {
+
+        JMenuItem menuItem = new JMenuItem("Custom Bullet");
+
+        menuItem.addActionListener(e -> {
+
+            String url = JOptionPane.showInputDialog("Enter URL for bullet image:");
+
+            if (url != null && !url.isEmpty()) {
+
+                BulletType customBullet = new BulletType("Custom Bullet", url, 10, 10);
+
+                game.setBulletType(customBullet);
+
+                JOptionPane.showMessageDialog(null, "Custom Bullet Loaded", "Bullet Type Changed", JOptionPane.INFORMATION_MESSAGE);
+
+            }
+
+        });
+
+        return menuItem;
+
     }
 
 
