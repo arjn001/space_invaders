@@ -16,6 +16,9 @@ public class ShooterMenu extends JMenu{
         add(createShooterMenuItem("Shooter 1", "/spaceinvaders/resources/images/ShooterImage1.png"));
         add(createShooterMenuItem("Shooter 2", "/spaceinvaders/resources/images/ShooterImage2.png"));
         add(createShooterMenuItem("Shooter 3", "/spaceinvaders/resources/images/ShooterImage3.png"));
+
+        //customshooter menu
+        add(createCustomShooterMenuItem());
     }
 
     private JMenuItem createShooterMenuItem(String name, String imagePath) {
