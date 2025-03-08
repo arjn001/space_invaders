@@ -95,4 +95,25 @@ public class ListenerActions {
             game.moveRight = false;
         }
     }
+
+
+//  Fires bullets continuously at a set interval when spacebar is held
+private void startShooting(SpaceInvadersUI game) {
+    if (shootingTimer == null) {
+        shootingTimer = new Timer(200, e -> shootBullet(game)); // 🔥 Shoots every 200ms
+    }
+    shootingTimer.start();
+}
+
+
+//  Stops shooting when spacebar is released
+private void stopShooting() {
+    if (shootingTimer != null) {
+        shootingTimer.stop();
+    }
+    isShooting = false;
+}
+
+
+
 }
