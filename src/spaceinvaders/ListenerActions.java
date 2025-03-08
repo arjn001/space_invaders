@@ -115,5 +115,20 @@ private void stopShooting() {
 }
 
 
+//  Fires a bullet using the currently selected bullet type
+private void shootBullet(SpaceInvadersUI game) {
+    int shooter_X_Coordinate = game.getShooter_X_Coordinate();
+    int shooter_width = game.getShooterWidth();
+    int shooter_height = game.getShooterHeight();
+
+    game.bullets.add(game.new Bullet(
+        shooter_X_Coordinate + shooter_width / 2, 
+        game.getHeight() - shooter_height, 
+        game.getCurrentBulletType().getWidth(),  
+        game.getCurrentBulletType().getHeight()
+    ));
+}
+
+
 
 }
