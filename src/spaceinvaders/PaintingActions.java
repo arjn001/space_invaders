@@ -26,7 +26,7 @@ public class PaintingActions {
         }
     }
 
-    public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets) {
+    public void drawBullets(Graphics g, java.util.List<SpaceInvadersUI.Bullet> bullets, Image bulletImage, SpaceInvadersUI game) {
         for (SpaceInvadersUI.Bullet bullet : bullets) {
             if (bulletImage != null) {
                 g.drawImage(bulletImage, bullet.x, bullet.y, 10, 10, game); //  Draw bullet as an image
@@ -38,4 +38,5 @@ public class PaintingActions {
             }
         }
     }
+    
 }
