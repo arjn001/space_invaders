@@ -1,5 +1,13 @@
 package spaceinvaders.menu_bar;
 
-public class GameMenuBar {
+public class GameMenuBar extends JMenuBar{
     
+
+    public GameMenuBar(ImageSelection imageSelection, SpaceInvadersUI game) {
+        add(new ShooterMenu(imageSelection));
+        add(new InvaderMenu(imageSelection, game));
+        add(new BulletMenu(game)); 
+    }
+
+
 }
