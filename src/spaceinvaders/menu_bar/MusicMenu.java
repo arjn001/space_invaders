@@ -46,7 +46,7 @@ public class MusicMenu extends JMenu{
                     return;
                 }
                 musicPlayer.playMusic(musicStream);
-                JOptionPane.showMessageDialog(null, "Now Playing: " + name, "Music Changed", JOptionPane.INFORMATION_MESSAGE);
+                // JOptionPane.showMessageDialog(null, "Now Playing: " + name, "Music Changed", JOptionPane.INFORMATION_MESSAGE);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(null, "Error loading music: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

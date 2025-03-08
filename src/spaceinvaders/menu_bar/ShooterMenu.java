@@ -25,7 +25,7 @@ public class ShooterMenu extends JMenu{
         JMenuItem menuItem = new JMenuItem(name);
         menuItem.addActionListener(e -> {
             imageSelection.setShooterImage(imagePath);
-            JOptionPane.showMessageDialog(null, "Selected: " + name, "Shooter Image Changed", JOptionPane.INFORMATION_MESSAGE);
+           // JOptionPane.showMessageDialog(null, "Selected: " + name, "Shooter Image Changed", JOptionPane.INFORMATION_MESSAGE);
         });
         return menuItem;
     }

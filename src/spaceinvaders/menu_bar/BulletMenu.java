@@ -34,7 +34,7 @@ public class BulletMenu extends JMenu{
         JMenuItem menuItem = new JMenuItem(name);
         menuItem.addActionListener(e -> {
             game.setBulletType(bulletType);
-            JOptionPane.showMessageDialog(null, "Selected: " + name, "Bullet Type Changed", JOptionPane.INFORMATION_MESSAGE);
+           // JOptionPane.showMessageDialog(null, "Selected: " + name, "Bullet Type Changed", JOptionPane.INFORMATION_MESSAGE);
         });
         return menuItem;
     }

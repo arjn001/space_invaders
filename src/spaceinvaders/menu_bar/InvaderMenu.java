@@ -31,7 +31,7 @@ public class InvaderMenu extends JMenu{
         menuItem.addActionListener(e -> {
             imageSelection.setInvaderImage(imagePath);
             game.refreshGame();
-            JOptionPane.showMessageDialog(null, "Selected: " + name, "Invader Image Changed", JOptionPane.INFORMATION_MESSAGE);
+         //   
         });
         return menuItem;
     }
