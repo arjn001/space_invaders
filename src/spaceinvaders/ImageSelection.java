@@ -26,13 +26,50 @@ public class ImageSelection {
         invaderImage = loadImage("/spaceinvaders/resources/images/InvaderImage.png");
     }
 
+    public void setShooterImage(String imagePath) {
+        shooterImage = loadImage(imagePath);
+    }
+
+    public void setInvaderImage(String imagePath) {
+        invaderImage = loadImage(imagePath);
+    }
+
+    public void setShooterImageFromURL(String url) {
+        shooterImage = loadImageFromURL("Shooter", url);
+    }
+
+    public void setInvaderImageFromURL(String url) {
+        invaderImage = loadImageFromURL("Invader", url);
+    }
+
    // ✅ Removed user prompt for image input
    public Image loadImage(String path) {
     try {
-        return ImageIO.read(getClass().getResource(path));
-    } catch (IOException e) {
+        if (path.startsWith("http")) {
+            return ImageIO.read(new URL(path));
+        } else {
+            return ImageIO.read(getClass().getResource(path));
+        }
+    } catch (Exception e) {
         GameExceptions.showImageError("Game", path, e);
     }
     return null;
 }
+
+
+private static Image loadImageFromURL(String imageType, String imageUrl) {
+    if (imageUrl != null && !imageUrl.isEmpty()) {
+        try {
+            return ImageIO.read(new URL(imageUrl));
+        } catch (MalformedURLException e) {
+            GameExceptions.showErrorDialog("Invalid URL for " + imageType + " image: " + e.getMessage());
+        } catch (IOException e) {
+            GameExceptions.showErrorDialog("Failed to load " + imageType + " image: " + e.getMessage());
+        }
+    }
+    return null;
+}
+
+
+
 }
