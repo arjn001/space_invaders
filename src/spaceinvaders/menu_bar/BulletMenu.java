@@ -38,5 +38,35 @@ public class BulletMenu extends JMenu{
     }
 
 
+    public static class BulletType {
+        private final String name;
+        private final String imagePath;
+        private final int width;
+        private final int height;
+
+        public BulletType(String name, String imagePath, int width, int height) {
+            this.name = name;
+            this.imagePath = imagePath;
+            this.width = width;
+            this.height = height;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getImagePath() {
+            return imagePath;
+        }
+
+        public int getWidth() {
+            return width;
+        }
+
+        public int getHeight() {
+            return height;
+        }
+    }
+
 
 }
