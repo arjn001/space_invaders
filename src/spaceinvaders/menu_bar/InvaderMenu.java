@@ -1,5 +1,16 @@
 package spaceinvaders.menu_bar;
 
-public class InvaderMenu {
+import javax.swing.*;
+import spaceinvaders.ImageSelection;
+import spaceinvaders.SpaceInvadersUI;
+
+
+public class InvaderMenu extends JMenu{
     
+    
+
+
+
+
+
 }
