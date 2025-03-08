@@ -21,7 +21,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_X_Coordinate = 200;
 
     // Constructor
-    public SpaceInvadersUI() {
+    public SpaceInvadersUI(JFrame frame) {
         //
         timer = new Timer(20, this); // 20ms delay for smoother animations
         invaderboxes = new ArrayList<>(); // Need to describe what ArrayList<> is.
@@ -39,6 +39,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         setFocusable(true);
         addKeyListener(this);
         timer.start();
+    }
+
+    //adding refreshgame
+
+    public void refreshGame() {
+        repaint(); // ✅ Forces the game screen to update with new images
     }
 
     @Override
@@ -79,7 +85,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
         // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets);
+        paintingActions.drawBullets(g, bullets, null, this);
     }
 
     public int getShooterWidth() {
@@ -117,9 +123,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public class Bullet {
         int x, y;
 
-        public Bullet(int x, int y) {
+        public Bullet(int x, int y, int width, int height) {
             this.x = x;
             this.y = y;
-        }
+            this.width = width;
+            this.height = height;
     }
 }
