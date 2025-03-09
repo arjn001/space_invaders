@@ -3,8 +3,16 @@ package spaceinvaders;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Iterator;
+import javax.swing.Timer;
 
 public class ListenerActions {
+
+
+
+    private Timer shootingTimer;  //  Timer for continuous shooting
+    private boolean isShooting = false;  //  Track if spacebar is held
+
+
 
     public void updatePositions(SpaceInvadersUI game) {
         int shooter_X_Coordinate = game.getShooter_X_Coordinate();
@@ -70,11 +78,11 @@ public class ListenerActions {
             game.moveRight = true;
         }
         if (key == KeyEvent.VK_SPACE) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+            if (!isShooting) {  // Prevents multiple timers from starting
+                isShooting = true;
+                shootBullet(game); //  Fires immediately
+                startShooting(game); // Starts continuous shooting
+            }
         }
     }
 
@@ -86,5 +94,44 @@ public class ListenerActions {
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = false;
         }
+
+        if (key == KeyEvent.VK_SPACE) {
+            stopShooting();
+        }
     }
+
+
+//  Fires bullets continuously at a set interval when spacebar is held
+private void startShooting(SpaceInvadersUI game) {
+    if (shootingTimer == null) {
+        shootingTimer = new Timer(100, e -> shootBullet(game)); //  Shoots every 200ms
+    }
+    shootingTimer.start();
+}
+
+
+//  Stops shooting when spacebar is released
+private void stopShooting() {
+    if (shootingTimer != null) {
+        shootingTimer.stop();
+    }
+    isShooting = false;
+}
+
+
+//  Fires a bullet using the currently selected bullet type
+private void shootBullet(SpaceInvadersUI game) {
+    int shooter_X_Coordinate = game.getShooter_X_Coordinate();
+    int shooter_width = game.getShooterWidth();
+    int shooter_height = game.getShooterHeight();
+
+    int bulletWidth = game.getCurrentBulletType().getWidth();
+    int bulletHeight = game.getCurrentBulletType().getHeight();
+
+    game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height, bulletWidth, bulletHeight));
+    
+}
+
+
+
 }
